@@ -33,12 +33,12 @@ export async function MiscTutorial({ algorithm, problem }: { algorithm: MiscAlgo
       <ol className="concept-primer-ideas">{primer.ideas.map(([title, description], ideaIndex) => <li key={title}><span>{String(ideaIndex + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{description}</p></li>)}</ol>
       <figure className="concept-primer-example"><figcaption>{primer.example.label}</figcaption><pre><code>{primer.example.lines.join("\n")}</code></pre></figure>
     </section>
-    <WindowWalkthrough scenarios={miscScenarios(algorithm.slug)} title={algorithm.shortTitle} subtitle="Binary search the length, roll the hash, and watch the counts." />
+    <WindowWalkthrough scenarios={miscScenarios(algorithm.slug)} title={algorithm.shortTitle} subtitle={notes.walkthrough} />
     <div className="tutorial-bottom-grid">
       <section className="panel tutorial-solution" aria-labelledby="solution-heading"><div className="tutorial-section-heading"><div><h2 id="solution-heading">Put it into code</h2><p>{notes.approach}</p><p>Indices are zero-based. C++ uses C++17 or later.</p></div></div><CodeTabs source={source} filename={algorithm.slug.replaceAll("-", "_")} label={algorithm.shortTitle} python={<div dangerouslySetInnerHTML={{ __html: python }} />} cpp={<div dangerouslySetInnerHTML={{ __html: cpp }} />} /></section>
       <aside className="tutorial-notes">
         <section className="panel tutorial-note" aria-labelledby="pattern-heading"><h2 id="pattern-heading">The pattern to remember</h2><ol className="pattern-steps">{notes.pattern.map(([title, description], stepIndex) => <li key={title}><span>{String(stepIndex + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol></section>
-        <section className="panel tutorial-note" aria-labelledby="complexity-heading"><h2 id="complexity-heading">Time & space</h2><div className="tutorial-complexity"><div><span>Time</span><strong>{algorithm.time}</strong></div><div><span>Extra space</span><strong>{algorithm.space}</strong></div></div><p>n = input length. Hash-map operations are expected O(1).</p><p>{notes.complexity}</p></section>
+        <section className="panel tutorial-note" aria-labelledby="complexity-heading"><h2 id="complexity-heading">Time & space</h2><div className="tutorial-complexity"><div><span>Time</span><strong>{algorithm.time}</strong></div><div><span>Extra space</span><strong>{algorithm.space}</strong></div></div><p>{notes.units}</p><p>{notes.complexity}</p></section>
         <section className="tutorial-edge-note"><Icon name="code" size={17} /><p><strong>Before you mark it solved</strong>{notes.pitfalls}</p></section>
       </aside>
     </div>

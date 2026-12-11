@@ -89,4 +89,66 @@ int smallest_unique_subarray(const vector<int>& nums) {
     return lo;
 }`,
   },
+  "subsequence-after-one-replacement": {
+    python: `def can_make_subsequence(s, t):
+    m, n = len(s), len(t)
+
+    # pre[i]: characters of t the leftmost greedy match of s[:i] uses.
+    # n + 1 means s[:i] is not a subsequence of t.
+    pre = [n + 1] * (m + 1)
+    pre[0] = j = 0
+    for i in range(m):
+        while j < n and t[j] != s[i]:
+            j += 1
+        if j == n:
+            break
+        j += 1
+        pre[i + 1] = j
+
+    # suf[i]: latest index of t where s[i:] can start; -1 means it cannot fit.
+    suf = [-1] * (m + 1)
+    suf[m] = j = n
+    j -= 1
+    for i in range(m - 1, -1, -1):
+        while j >= 0 and t[j] != s[i]:
+            j -= 1
+        if j < 0:
+            break
+        suf[i] = j
+        j -= 1
+
+    # Replace s[k]: its new letter needs one free index of t between the halves.
+    return any(pre[k] < suf[k + 1] for k in range(m))`,
+    cpp: `#include <string>
+#include <vector>
+using namespace std;
+
+bool can_make_subsequence(const string& s, const string& t) {
+    int m = s.size(), n = t.size();
+
+    // pre[i]: characters of t the leftmost greedy match of s[0, i) uses.
+    // n + 1 means that prefix is not a subsequence of t.
+    vector<int> pre(m + 1, n + 1);
+    pre[0] = 0;
+    for (int i = 0, j = 0; i < m; ++i) {
+        while (j < n && t[j] != s[i]) ++j;
+        if (j == n) break;
+        pre[i + 1] = ++j;
+    }
+
+    // suf[i]: latest index of t where s[i, m) can start; -1 means it cannot fit.
+    vector<int> suf(m + 1, -1);
+    suf[m] = n;
+    for (int i = m - 1, j = n - 1; i >= 0; --i) {
+        while (j >= 0 && t[j] != s[i]) --j;
+        if (j < 0) break;
+        suf[i] = j--;
+    }
+
+    // Replace s[k]: its new letter needs one free index of t between the halves.
+    for (int k = 0; k < m; ++k)
+        if (pre[k] < suf[k + 1]) return true;
+    return false;
+}`,
+  },
 };

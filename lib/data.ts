@@ -37,7 +37,7 @@ export const topics: Topic[] = [
   { slug: "linked-list", title: "Linked Lists", description: "Connect the dots with a little pointer magic.", image: "/illustrations/linked-list.png", solved: 3, total: 18, level: "Intermediate" },
   { slug: "trees", title: "Trees", description: "Explore branches. Discover recursive thinking.", image: "/illustrations/trees.png", solved: 5, total: 28, level: "Intermediate" },
   { slug: "graphs", title: "Graphs", description: "Traversals, shortest paths, spanning trees, and connectivity.", image: "/illustrations/graphs.png", solved: 0, total: graphAlgorithms.length, level: "Intermediate" },
-  { slug: "miscellaneous", title: "Miscellaneous Topics", description: "Rolling hash and other techniques outside the main patterns.", image: "/illustrations/arrays.png", solved: 0, total: miscAlgorithms.length, level: "Advanced" },
+  { slug: "miscellaneous", title: "Miscellaneous Topics", description: "Rolling hash, prefix suffix decomposition, and other techniques outside the main patterns.", image: "/illustrations/arrays.png", solved: 0, total: miscAlgorithms.length, level: "Advanced" },
 ];
 
 export const problems: Problem[] = [
